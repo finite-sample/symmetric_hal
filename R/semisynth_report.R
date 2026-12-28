@@ -1,6 +1,8 @@
 # Rscript R/semisynth_report.R
 suppressPackageStartupMessages(library(dplyr))
 estimates <- read.csv("data/semisynth_att.csv")
+if (is.null(estimates$method) || anyNA(estimates$method) ||
+      any(!nzchar(trimws(estimates$method)))) stop("missing method")
 nuisance_metrics <- c("q0_risk", "q0_treated_risk", "q1_treated_risk", "g_risk",
                       "raw_drift", "prepared_drift")
 clipping <- c("prepared_clipped_q0", "prepared_clipped_q1",

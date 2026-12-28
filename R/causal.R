@@ -106,7 +106,8 @@ compare_att <- function(predictions, steps = c(1e-4, 1e-5, 1e-6),
                         g_bounds = c(0.01, 0.99), q_bound = 1e-6,
                         outcome_bounds = range(predictions$y),
                         q_targeting_floor = 1e-12) {
-  stopifnot(length(unique(steps)) >= 2, all(is.finite(steps)), all(steps > 0))
+  if (anyDuplicated(steps)) stop("duplicated steps cannot measure refinement")
+  stopifnot(length(steps) >= 2, all(is.finite(steps)), all(steps > 0))
   p <- prepare_att(predictions, g_bounds, q_bound, outcome_bounds,
                    q_targeting_floor = q_targeting_floor)
   raw <- aipw_att(predictions$a, predictions$y, predictions$q0,

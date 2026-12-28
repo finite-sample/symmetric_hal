@@ -68,6 +68,9 @@ test_that("causal simulation summaries retain estimator and pairing", {
     capture.output(source(file.path(project, "R", "semisynth_report.R"),
                           local = new.env(parent = globalenv())))
   }
+  unnamed <- estimates
+  unnamed$method[unnamed$method == "oracle"] <- NA_character_
+  expect_error(report(unnamed), "missing method")
   expect_error(report(estimates[-1, ]), "nrow\\(estimates\\)")
   changed <- estimates
   changed$prepared_clipped_q0[1] <- 10
