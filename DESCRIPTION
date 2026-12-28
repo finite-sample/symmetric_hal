@@ -31,6 +31,7 @@ Imports:
     tidyverse,
     tmle (>= 2.1.1),
     xgboost
+Remotes: cran/hal9001@5c7d3ecb0e68cbd5c5547bd876a46e4201d89d5a
 Suggests:
     lintr,
     lpSolve,

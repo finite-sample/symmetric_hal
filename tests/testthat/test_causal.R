@@ -53,6 +53,7 @@ test_that("ATT calibration solves the treatment prevalence score", {
   expect_true(all(comparison$valid_targeting))
   expect_equal(comparison$att, rep(0.2, 5), tolerance = 1e-6)
   expect_error(compare_att(p, steps = 1e-4))
+  expect_error(compare_att(p, steps = c(1e-4, 1e-5, 1e-5)), "duplicated steps")
 })
 
 test_that("initial outcome clipping does not constrain ATT targeting", {
